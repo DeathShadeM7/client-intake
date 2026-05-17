@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج طلب شعار وبروفايل شركة | Luminari Digital Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ===== سهلة التعديل: غيّر الألوان هنا لتطابق هويتك ===== */
+    --brand-deep:#102A43;       /* الأزرق الليلي الأساسي */
+    --brand-deep-2:#1B3A5B;     /* أزرق أفتح */
+    --brand-accent:#16B8A6;     /* تركواز عصري ونظيف */
+    --brand-accent-2:#3DD6C5;
+    --ink:#16202e;
+    --muted:#5a6b80;
+    --line:#e4e9f1;
+    --bg:#f3f6fa;
+    --card:#ffffff;
+    --soft:#f7fafc;
+    --ok:#16B8A6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal','Cairo',sans-serif;
+    background:
+      radial-gradient(900px 500px at 100% -10%, rgba(244,163,0,.07), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(19,49,92,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    padding:0 0 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== الترويسة ===== */
+  .hero{
+    background:linear-gradient(135deg,var(--brand-deep) 0%, var(--brand-deep-2) 100%);
+    color:#fff;position:relative;overflow:hidden;
+    padding:54px 24px 70px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 300px at 90% 0%, rgba(244,163,0,.22), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:880px;margin:0 auto;position:relative;z-index:2}
+  .brand-row{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+  .logo-mark{
+    width:54px;height:54px;border-radius:15px;flex:none;
+    background:linear-gradient(150deg,var(--brand-accent),var(--brand-accent-2));
+    display:grid;place-items:center;
+    box-shadow:0 10px 26px rgba(244,163,0,.35);
+  }
+  .logo-mark span{font-family:'Cairo';font-weight:800;font-size:26px;color:var(--brand-deep)}
+  .brand-text b{display:block;font-family:'Cairo';font-weight:800;font-size:19px;letter-spacing:.3px}
+  .brand-text small{color:rgba(255,255,255,.62);font-size:12.5px;letter-spacing:2px}
+  .hero h1{font-family:'Cairo';font-weight:800;font-size:30px;line-height:1.35;margin-bottom:12px}
+  .hero h1 .hl{color:var(--brand-accent-2)}
+  .hero p{color:rgba(255,255,255,.78);font-size:15.5px;max-width:620px}
+  .hero-note{
+    margin-top:24px;display:inline-flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+    padding:11px 18px;border-radius:12px;font-size:13.5px;color:rgba(255,255,255,.9)
+  }
+
+  /* ===== الحاوية ===== */
+  .wrap{max-width:880px;margin:-38px auto 0;padding:0 20px;position:relative;z-index:3}
+
+  /* ===== شريط التقدم ===== */
+  .progress{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 20px;margin-bottom:22px;display:flex;align-items:center;gap:14px;
+    box-shadow:0 14px 34px rgba(11,31,58,.07);
+  }
+  .progress-bar{flex:1;height:9px;background:#eef1f7;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand-accent),var(--brand-accent-2));border-radius:99px;transition:width .4s ease}
+  .progress-num{font-family:'Cairo';font-weight:800;color:var(--brand-deep);font-size:14px;min-width:42px;text-align:left;direction:ltr}
+
+  /* ===== الأقسام ===== */
+  .section{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    margin-bottom:20px;overflow:hidden;
+    box-shadow:0 14px 34px rgba(11,31,58,.055);
+  }
+  .sec-head{
+    display:flex;align-items:center;gap:15px;padding:22px 24px;
+    border-bottom:1px solid var(--line);background:var(--soft);
+  }
+  .sec-num{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:var(--brand-deep);color:#fff;display:grid;place-items:center;
+    font-family:'Cairo';font-weight:800;font-size:18px;
+  }
+  .sec-head h2{font-family:'Cairo';font-weight:800;font-size:18px;color:var(--brand-deep);margin-bottom:2px}
+  .sec-head p{font-size:13px;color:var(--muted)}
+  .sec-body{padding:24px}
+
+  .field{margin-bottom:22px}
+  .field:last-child{margin-bottom:0}
+  label{display:block;font-weight:700;font-size:14.5px;margin-bottom:9px;color:var(--ink)}
+  label .req{color:var(--brand-accent);margin-right:3px}
+  label .hint{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],textarea,select{
+    width:100%;font-family:'Tajawal',sans-serif;font-size:15px;color:var(--ink);
+    background:var(--soft);border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 16px;transition:.2s;outline:none;
+  }
+  textarea{resize:vertical;min-height:96px;line-height:1.7}
+  input:focus,textarea:focus,select:focus{
+    border-color:var(--brand-accent);background:#fff;
+    box-shadow:0 0 0 4px rgba(244,163,0,.13);
+  }
+  ::placeholder{color:#a9b3c4}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+
+  /* ===== خيارات الاختيار ===== */
+  .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .opt{position:relative;flex:1 1 auto;min-width:140px}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt span{
+    display:flex;align-items:center;gap:9px;justify-content:center;
+    padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--soft);font-size:14px;font-weight:500;cursor:pointer;
+    transition:.18s;text-align:center;
+  }
+  .opt span::before{
+    content:"";width:18px;height:18px;border:2px solid #c5cede;border-radius:50%;
+    flex:none;transition:.18s;
+  }
+  .opt.check span::before{border-radius:5px}
+  .opt input:checked + span{
+    border-color:var(--brand-accent);background:rgba(244,163,0,.10);
+    color:var(--brand-deep);font-weight:700;
+  }
+  .opt input:checked + span::before{
+    border-color:var(--brand-accent);background:var(--brand-accent);
+    box-shadow:inset 0 0 0 3px var(--soft);
+  }
+
+  /* ===== لوحة الألوان ===== */
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .sw{position:relative;cursor:pointer}
+  .sw input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .sw i{
+    display:block;width:46px;height:46px;border-radius:12px;border:3px solid transparent;
+    transition:.18s;box-shadow:0 3px 10px rgba(0,0,0,.12);
+  }
+  .sw input:checked + i{border-color:var(--brand-deep);transform:scale(1.08)}
+
+  .tip{
+    background:rgba(244,163,0,.08);border:1px dashed var(--brand-accent);
+    border-radius:12px;padding:13px 16px;font-size:13px;color:#8a6400;
+    display:flex;gap:10px;align-items:flex-start;margin-bottom:20px;
+  }
+  .tip b{color:var(--brand-deep)}
+
+  /* ===== التذييل والإرسال ===== */
+  .actions{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 24px;text-align:center;box-shadow:0 14px 34px rgba(11,31,58,.055);
+  }
+  .actions h3{font-family:'Cairo';font-weight:800;color:var(--brand-deep);margin-bottom:6px;font-size:18px}
+  .actions p{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    font-family:'Cairo';font-weight:700;font-size:15px;border:none;cursor:pointer;
+    padding:15px 30px;border-radius:13px;transition:.2s;display:inline-flex;align-items:center;gap:9px;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--brand-accent),var(--brand-accent-2));color:var(--brand-deep)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(244,163,0,.4)}
+  .btn-ghost{background:var(--soft);color:var(--brand-deep);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--brand-deep)}
+
+  .footer{text-align:center;margin-top:30px;color:var(--muted);font-size:13px}
+  .footer b{color:var(--brand-deep);font-family:'Cairo'}
+  .footer a{color:var(--brand-deep);text-decoration:none;font-weight:700}
+
+  /* ===== الطباعة ===== */
+  @media print{
+    body{background:#fff;padding:0}
+    .hero{padding:30px 24px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .progress,.actions .btn-row,.tip{display:none}
+    .wrap{margin-top:20px;max-width:100%}
+    .section{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+    input,textarea,select{background:#fff !important;border-color:#bbb !important}
+    .opt span,.sw i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <div class="logo-mark"><span>L</span></div>
+      <div class="brand-text">
+        <b>Luminari Digital Solutions</b>
+        <small>DIGITAL · BRANDING · WEB</small>
+      </div>
+    </div>
+    <h1>نموذج طلب <span class="hl">تصميم شعار</span> وإعداد <span class="hl">بروفايل الشركة</span></h1>
+    <p>برجاء تعبئة هذا النموذج بأكبر قدر من التفاصيل. كلما كانت إجاباتك أوضح، كلما حصلت على نتيجة أقرب لتطلعاتك وبأقل عدد من التعديلات — هذا يوفّر وقتك ووقتنا معًا.</p>
+    <div class="hero-note">⏱️ الوقت المتوقع لتعبئة النموذج: من 7 إلى 10 دقائق فقط</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="progress">
+    <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+    <div class="progress-num" id="pn">0%</div>
+  </div>
+
+  <div class="tip">
+    <span>💡</span>
+    <div><b>نصيحة:</b> لا توجد إجابة "خاطئة" — حتى لو كنت غير متأكد، اكتب ما يخطر ببالك. الأمثلة والصور التي ترسلها أهم بكثير من الكلام النظري.</div>
+  </div>
+
+  <form id="intakeForm">
+
+  <!-- القسم 1: بيانات الشركة -->
+  <section class="section">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div><h2>بيانات الشركة الأساسية</h2><p>المعلومات التعريفية عن نشاطك</p></div>
+    </div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div class="field">
+          <label>اسم الشركة بالعربية <span class="req">*</span></label>
+          <input type="text" placeholder="مثال: شركة النور للتجارة">
+        </div>
+        <div class="field">
+          <label>اسم الشركة بالإنجليزية <span class="hint">كما تريده مكتوبًا تمامًا في الشعار</span></label>
+          <input type="text" dir="ltr" placeholder="Al-Noor Trading Co.">
+        </div>
+      </div>
+      <div class="field">
+        <label>الشعار النصي / الـ Slogan <span class="hint">جملة قصيرة تظهر تحت الاسم (اختياري)</span></label>
+        <input type="text" placeholder="مثال: شريكك نحو النجاح">
+      </div>
+      <div class="field">
+        <label>مجال عمل الشركة بالتفصيل <span class="req">*</span><span class="hint">ماذا تقدّمون؟ منتجات أم خدمات؟ لمن؟</span></label>
+        <textarea placeholder="اشرح لنا نشاطك بالتفصيل: ما الذي تبيعه أو تقدمه، ومن هو عميلك المثالي..."></textarea>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>سنة التأسيس</label>
+          <input type="text" placeholder="مثال: 2018">
+        </div>
+        <div class="field">
+          <label>الموقع / المدينة</label>
+          <input type="text" placeholder="مثال: القاهرة، مصر">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 2: الجمهور والمنافسون -->
+  <section class="section">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div><h2>الجمهور والسوق</h2><p>من نخاطب؟ ومن ينافسك؟</p></div>
+    </div>
+    <div class="sec-body">
+      <div class="field">
+        <label>من هو جمهورك المستهدف؟ <span class="req">*</span><span class="hint">العمر، الفئة، الاهتمامات، مستوى الدخل</span></label>
+        <textarea placeholder="مثال: شباب من 20 إلى 35 سنة، مهتمون بالتكنولوجيا، فئة متوسطة..."></textarea>
+      </div>
+      <div class="field">
+        <label>اذكر 2 إلى 3 منافسين <span class="hint">روابط مواقعهم أو حساباتهم — وما يعجبك أو لا يعجبك فيهم</span></label>
+        <textarea placeholder="1. اسم المنافس + الرابط — ما رأيك في هويتهم؟&#10;2. ..."></textarea>
+      </div>
+      <div class="field">
+        <label>ما الذي يميّزك عن المنافسين؟ <span class="hint">لماذا يختارك العميل أنت تحديدًا؟</span></label>
+        <textarea placeholder="نقطة قوتك الأساسية..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 3: هوية الشعار -->
+  <section class="section">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div><h2>تفضيلات تصميم الشعار</h2><p>الشكل والإحساس الذي تريده</p></div>
+    </div>
+    <div class="sec-body">
+      <div class="field">
+        <label>ما نوع الشعار المفضّل لديك؟</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="logotype"><span>اسم مكتوب فقط (Wordmark)</span></label>
+          <label class="opt"><input type="radio" name="logotype"><span>رمز + اسم</span></label>
+          <label class="opt"><input type="radio" name="logotype"><span>أيقونة / رمز فقط</span></label>
+          <label class="opt"><input type="radio" name="logotype"><span>غير متأكد — قرّر لي</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>ما الإحساس الذي تريد أن يعكسه الشعار؟ <span class="hint">يمكنك اختيار أكثر من واحد</span></label>
+        <div class="opts">
+          <label class="opt check"><input type="checkbox"><span>فخامة ورُقي</span></label>
+          <label class="opt check"><input type="checkbox"><span>عصري وحديث</span></label>
+          <label class="opt check"><input type="checkbox"><span>بسيط ونظيف</span></label>
+          <label class="opt check"><input type="checkbox"><span>قوي وجريء</span></label>
+          <label class="opt check"><input type="checkbox"><span>ودود ومرح</span></label>
+          <label class="opt check"><input type="checkbox"><span>تقني ومحترف</span></label>
+          <label class="opt check"><input type="checkbox"><span>تراثي / كلاسيكي</span></label>
+          <label class="opt check"><input type="checkbox"><span>فاخر ومينيمال</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>الألوان التي تفضّلها <span class="hint">اختر ما يعجبك — أو اكتب أكواد ألوان محددة بالأسفل</span></label>
+        <div class="swatches">
+          <label class="sw"><input type="checkbox"><i style="background:#102A43"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#1F6FEB"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#16B8A6"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#1F9D72"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#E63946"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#F4A300"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#7B2FF7"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#111111"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#C9A24A"></i></label>
+          <label class="sw"><input type="checkbox"><i style="background:#FF6B9D"></i></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>هل توجد ألوان محددة (أكواد) أو ألوان يجب تجنّبها؟</label>
+        <input type="text" placeholder="مثال: نريد #1F6FEB ونتجنب الأحمر تمامًا">
+      </div>
+      <div class="field">
+        <label>شعارات أعجبتك <span class="hint">روابط أو أسماء براندات تحب أسلوب شعارها (حتى لو من مجال مختلف)</span></label>
+        <textarea placeholder="مثال: أحب بساطة شعار شركة X، وأحب ألوان شركة Y..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 4: استراتيجية العلامة التجارية -->
+  <section class="section">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div><h2>شخصية العلامة التجارية</h2><p>أسئلة عامة تساعدنا على فهم روح البراند</p></div>
+    </div>
+    <div class="sec-body">
+      <div class="field">
+        <label>لو كانت علامتك التجارية شخصًا، كيف تصفه؟ <span class="hint">صفات مثل: واثق، مرح، حكيم، شاب، رسمي، مغامر...</span></label>
+        <input type="text" placeholder="مثال: شخص واثق ومحترف لكنه ودود وقريب من الناس">
+      </div>
+      <div class="field">
+        <label>نبرة التواصل مع العملاء <span class="hint">كيف تحب أن تخاطب جمهورك؟</span></label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="tone"><span>رسمية ومحترفة</span></label>
+          <label class="opt"><input type="radio" name="tone"><span>ودودة وقريبة</span></label>
+          <label class="opt"><input type="radio" name="tone"><span>عصرية وشبابية</span></label>
+          <label class="opt"><input type="radio" name="tone"><span>فاخرة وراقية</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>اذكر 3 كلمات تريد أن تتبادر لذهن العميل عند رؤية علامتك <span class="req">*</span></label>
+        <input type="text" placeholder="مثال: الثقة، الجودة، الابتكار">
+      </div>
+      <div class="field">
+        <label>ما الانطباع الذي تريد <u>تجنّبه</u> تمامًا؟ <span class="hint">صفات لا تريد أن يربطها أحد بعلامتك</span></label>
+        <input type="text" placeholder="مثال: لا نريد أن نبدو رخيصين أو تقليديين أو معقّدين">
+      </div>
+      <div class="field">
+        <label>أين سيُستخدم الشعار والهوية؟ <span class="hint">اختر كل ما ينطبق — يؤثر على طريقة التصميم</span></label>
+        <div class="opts">
+          <label class="opt check"><input type="checkbox"><span>سوشيال ميديا</span></label>
+          <label class="opt check"><input type="checkbox"><span>لافتة محل / مطبوعات</span></label>
+          <label class="opt check"><input type="checkbox"><span>موقع إلكتروني / تطبيق</span></label>
+          <label class="opt check"><input type="checkbox"><span>تغليف منتجات</span></label>
+          <label class="opt check"><input type="checkbox"><span>سيارات / يونيفورم</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 5: بروفايل الشركة -->
+  <section class="section">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <div><h2>محتوى بروفايل الشركة</h2><p>المادة التي ستدخل في الكتيّب التعريفي</p></div>
+    </div>
+    <div class="sec-body">
+      <div class="field">
+        <label>نبذة عن الشركة (من نحن) <span class="req">*</span><span class="hint">اكتبها كما تحب أن يقرأها عميلك — وسنعيد صياغتها باحترافية</span></label>
+        <textarea placeholder="نبذة عن قصة الشركة، رؤيتها، وما تقدمه..."></textarea>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>الرؤية (Vision)</label>
+          <textarea placeholder="إلى أين تتطلع الشركة على المدى البعيد؟"></textarea>
+        </div>
+        <div class="field">
+          <label>الرسالة (Mission)</label>
+          <textarea placeholder="ما الذي تفعله الشركة يوميًا لتحقيق رؤيتها؟"></textarea>
+        </div>
+      </div>
+      <div class="field">
+        <label>الخدمات / المنتجات الرئيسية <span class="req">*</span><span class="hint">اكتب كل خدمة في سطر مع وصف بسيط</span></label>
+        <textarea placeholder="1. الخدمة الأولى — وصف موجز&#10;2. الخدمة الثانية — وصف موجز&#10;3. ..."></textarea>
+      </div>
+      <div class="field">
+        <label>إنجازات أو أرقام تفتخر بها <span class="hint">عدد العملاء، سنوات الخبرة، مشاريع منجزة، شراكات</span></label>
+        <textarea placeholder="مثال: أكثر من 200 عميل، 7 سنوات خبرة، 15 موظف..."></textarea>
+      </div>
+      <div class="field">
+        <label>عدد صفحات البروفايل المطلوب تقريبًا</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="pages"><span>مختصر (4–6 صفحات)</span></label>
+          <label class="opt"><input type="radio" name="pages"><span>متوسط (8–12 صفحة)</span></label>
+          <label class="opt"><input type="radio" name="pages"><span>مفصّل (16+ صفحة)</span></label>
+          <label class="opt"><input type="radio" name="pages"><span>حسب توصيتكم</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>لغة البروفايل</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="lang"><span>عربي فقط</span></label>
+          <label class="opt"><input type="radio" name="lang"><span>إنجليزي فقط</span></label>
+          <label class="opt"><input type="radio" name="lang"><span>نسختان (عربي + إنجليزي)</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 6: التنفيذ -->
+  <section class="section">
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <div><h2>تفاصيل التنفيذ والتسليم</h2><p>الميزانية، الموعد، والمواد المتاحة</p></div>
+    </div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div class="field">
+          <label>الموعد النهائي المطلوب للتسليم</label>
+          <input type="date">
+        </div>
+        <div class="field">
+          <label>الميزانية التقريبية المخصصة</label>
+          <input type="text" placeholder="مثال: 5,000 – 8,000 جنيه">
+        </div>
+      </div>
+      <div class="field">
+        <label>هل لديك مواد جاهزة يمكن إرسالها؟ <span class="hint">اختر كل ما ينطبق وأرسلها معنا على الواتساب/الإيميل</span></label>
+        <div class="opts">
+          <label class="opt check"><input type="checkbox"><span>شعار قديم</span></label>
+          <label class="opt check"><input type="checkbox"><span>صور للمنتجات</span></label>
+          <label class="opt check"><input type="checkbox"><span>نصوص جاهزة</span></label>
+          <label class="opt check"><input type="checkbox"><span>دليل هوية سابق</span></label>
+          <label class="opt check"><input type="checkbox"><span>لا يوجد شيء</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>ملاحظات إضافية أو أي شيء تريد إخبارنا به</label>
+        <textarea placeholder="أي تفاصيل أخرى تساعدنا على فهم رؤيتك بشكل أفضل..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 7: بيانات التواصل -->
+  <section class="section">
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <div><h2>بيانات التواصل</h2><p>كيف نصل إليك ومن هو الشخص المسؤول عن الموافقات</p></div>
+    </div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div class="field">
+          <label>اسم الشخص المسؤول <span class="req">*</span></label>
+          <input type="text" placeholder="الاسم الكامل">
+        </div>
+        <div class="field">
+          <label>المسمى الوظيفي</label>
+          <input type="text" placeholder="مثال: المدير العام">
+        </div>
+        <div class="field">
+          <label>رقم الواتساب <span class="req">*</span></label>
+          <input type="tel" dir="ltr" placeholder="+20 1XX XXX XXXX">
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" dir="ltr" placeholder="name@company.com">
+        </div>
+      </div>
+      <div class="field">
+        <label>حسابات التواصل الاجتماعي / الموقع الإلكتروني</label>
+        <input type="text" dir="ltr" placeholder="Instagram / Facebook / Website">
+      </div>
+    </div>
+  </section>
+
+  </form>
+
+  <div class="actions">
+    <h3>تم الانتهاء؟ ✨</h3>
+    <p>راجع إجاباتك ثم اضغط على الزر لحفظ النموذج كملف PDF وإرساله لنا، أو اطبعه.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" onclick="window.print()">📄 حفظ كـ PDF / طباعة</button>
+      <button type="button" class="btn btn-ghost" onclick="resetAll()">🔄 إعادة تعيين</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b>Luminari Digital Solutions</b><br>
+    شكرًا لثقتك بنا — نحن متحمسون للعمل على مشروعك 🚀<br>
+    <a href="https://luminaridigitalsolutions.com" dir="ltr">luminaridigitalsolutions.com</a>
+  </div>
+
+</div>
+
+<script>
+  // شريط التقدم بناءً على الحقول المعبأة
+  const form = document.getElementById('intakeForm');
+  const fields = form.querySelectorAll('input, textarea, select');
+  const pf = document.getElementById('pf');
+  const pn = document.getElementById('pn');
+
+  function getRelevantFields(){
+    const seen = new Set();
+    const list = [];
+    fields.forEach(f=>{
+      if(f.type==='radio'||f.type==='checkbox'){
+        const key = f.name || f.closest('.field');
+        // معالجة المجموعات لاحقًا
+      }
+      list.push(f);
+    });
+    return list;
+  }
+
+  function updateProgress(){
+    let filled = 0, total = 0;
+    // النصوص ومناطق النص
+    form.querySelectorAll('input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],textarea').forEach(f=>{
+      total++;
+      if(f.value.trim()!=='') filled++;
+    });
+    // مجموعات الراديو
+    const radioGroups = {};
+    form.querySelectorAll('input[type=radio]').forEach(r=>{ radioGroups[r.name]=radioGroups[r.name]||false; if(r.checked) radioGroups[r.name]=true; });
+    Object.values(radioGroups).forEach(v=>{ total++; if(v) filled++; });
+    // مجموعات الاختيار (نحسب كل قسم checkbox كعنصر واحد)
+    const cbSections = form.querySelectorAll('.opts, .swatches');
+    cbSections.forEach(sec=>{
+      const cbs = sec.querySelectorAll('input[type=checkbox]');
+      if(cbs.length){ total++; if([...cbs].some(c=>c.checked)) filled++; }
+    });
+    const pct = total? Math.round((filled/total)*100):0;
+    pf.style.width = pct+'%';
+    pn.textContent = pct+'%';
+  }
+
+  fields.forEach(f=>{
+    f.addEventListener('input', updateProgress);
+    f.addEventListener('change', updateProgress);
+  });
+
+  function resetAll(){
+    if(confirm('هل أنت متأكد من مسح جميع الإجابات؟')){
+      form.reset();
+      updateProgress();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
